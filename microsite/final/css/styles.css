@@ -1,0 +1,346 @@
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inria Serif", serif;
+}
+
+.hero-section {
+    min-height: 100vh;
+    background-image: url('../images/chappell-roan-header2.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.main-nav {
+    position: sticky;
+    top: 0;
+    background-color: #842609;
+    padding: 1em 1em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img{
+    height: 100px;
+    width: auto;
+    display: block;
+}
+
+.nav-bar{
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 0;
+    margin: 1em;
+}
+
+.nav-bar a{
+    display: inline-block;
+    color: #faedd2;
+    text-decoration: none;
+    font-size: 16px;
+    transition: all .5s;
+}
+
+.nav-bar a:hover{
+    color: #84d1d6;
+    font-style: italic;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+}
+
+/* main content: */
+
+main {
+    min-width: 0;
+    box-sizing: border-box;
+    color: #842609;
+    background-color: rgb(250, 237, 210);
+    text-align: left;
+    display: block;
+    padding: 50px;
+    line-height: 1.75rem;
+    margin: 0;
+    overflow: auto;
+}
+
+.nav-titles {
+    text-align: center;
+    font-size: 50px;
+    font-weight: 700;
+    padding-left: 2rem;
+    font-family: "Petit Formal Script", cursive;
+    letter-spacing: 0.09rem;
+    line-height: 4rem;
+}
+
+#nev-text {
+    min-height: 100vh;
+}
+
+.layout-container {
+    display: flex;
+    align-items: center; 
+    gap: 40px; 
+    justify-content: center; 
+}
+
+.layout-container p {
+    width: 350px;
+    min-width: 300px;
+}
+
+.about-img,
+.impact img{
+  width: 400px;        
+  height: auto;        
+  border-radius: 10px;  
+}
+
+/* >>>>>>>>>>career section>>>>>>>>>>>>> */
+
+.timeline {
+  position: relative;
+  max-width: 650px;
+  margin: 0 auto;
+  padding-left: 2rem;
+  list-style: none;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 2px;
+  background-color: #84d1d6;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -2rem;
+  top: 0.35rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #84d1d6;
+  border: 3px solid #faedd2;
+  box-shadow: 0 0 0 2px #84d1d6;
+}
+
+.timeline-date {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #84d1d6;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #4b9499;
+}
+
+.timeline-description {
+  font-size: 0.95rem;
+  color: #842609;
+}
+
+.timeline-image {
+    width: 250px;
+    border-radius: 10px;
+}
+
+/* music & discography */
+
+.gallery-container {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-top: 1rem;
+      padding-bottom: 1rem; 
+    }
+
+.gallery-container img {
+      flex: 0 0 auto; 
+      width: 300px;
+      height: 300px;
+      object-fit: cover; 
+      border-radius: 10px;
+      scroll-snap-align: start;
+    }
+
+.gallery-container img:hover {
+    transform: scale(1.05);
+    box-shadow:  0 0 10px #84d1d6;
+
+}
+
+
+
+/* fashion and performance: */
+
+.fashion-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 2rem;
+    padding: 2em;
+}
+
+.fashion-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.desc p {
+    text-align: center; 
+    padding-top: 0;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.flip-card {
+    background-color: transparent;
+    width: 250px;
+    height: 250px;
+    border: 1px solid #f1f1f1;
+    perspective: 1000px; 
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 1s;
+    transform-style: preserve-3d;
+    border-radius: 10px;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; 
+    backface-visibility: hidden;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.flip-card-front {
+    background-color: #84d1d6;
+    color: black;
+}
+
+.flip-card-back {
+    background-color: #842609;
+    color: #faedd2;
+    transform: rotateY(180deg);
+    padding: 1rem;
+    font-size: 12px;
+    line-height: 2em;
+}
+
+
+
+/* >>>>>>>>>>>>>footer>>>>>>>>>>>>>>>>> */
+
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 25px;
+    background-color: #84d1d6;
+    color:#842609;
+}
+
+.footer-nav {
+    position: sticky;
+    top: 0;
+    padding: 1em 1em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+}
+
+.footer-nav-bar{
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 0;
+    margin: 1em;
+}
+
+.footer-nav-bar a{
+    display: inline-block;
+    color: #842609;
+    text-decoration: none;
+    font-size: 16px;
+    transition: all .5s;
+}
+
+.footer-nav-bar a:hover{
+    font-style: italic;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+}
+
+.footer-src {
+    text-decoration: none;
+    color:#842609;
+}
+
+
+@media screen and (max-width: 600px) {
+    .layout-container {
+        flex-direction: column;
+        padding: 0 1.5em;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .layout-container p {
+        max-width: 100%;
+    }
+
+    .about-img {
+        max-width: 250px;
+    }
+
+     .fashion-container {
+        grid-template-columns: repeat(2, 1fr);
+     }
+}
